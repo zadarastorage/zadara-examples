@@ -1,0 +1,33 @@
+#cloud-config
+# Pass this as the instance user-data when launching the Harbor image on zCompute.
+# Every field below is OPTIONAL. Anything you omit is generated at first boot:
+#   - HARBOR_FQDN            -> the instance primary IP
+#   - HARBOR_ADMIN_PASSWORD  -> a random password (saved to /etc/harbor/credentials.txt, root only)
+#   - cert/key               -> a self-signed cert for the FQDN/IP
+#
+# To use defaults for everything, pass an empty/minimal user-data (or none at all).
+
+write_files:
+  # Admin password + FQDN. The file is sourced by bash: keep values in single
+  # quotes, and write a ' inside a value as '\''
+  - path: /etc/harbor/harbor.env
+    permissions: '0600'
+    content: |
+      HARBOR_FQDN='registry.example.com'
+      HARBOR_ADMIN_PASSWORD='ChangeMe-StrongPassword'
+
+  # TLS certificate (PEM, full chain). Keep every line indented by 6 spaces.
+  - path: /etc/harbor/tls/harbor.crt
+    permissions: '0644'
+    content: |
+      -----BEGIN CERTIFICATE-----
+      ...REPLACE_WITH_CERT...
+      -----END CERTIFICATE-----
+
+  # TLS private key (PEM). Keep every line indented by 6 spaces.
+  - path: /etc/harbor/tls/harbor.key
+    permissions: '0600'
+    content: |
+      -----BEGIN PRIVATE KEY-----
+      ...REPLACE_WITH_KEY...
+      -----END PRIVATE KEY-----

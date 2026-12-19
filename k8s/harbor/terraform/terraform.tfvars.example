@@ -1,0 +1,18 @@
+cluster_url      = "https://zcompute.example.com"
+credentials_file = "../creds"
+subnet_id        = "subnet-xxxxxxxx"
+image_id         = "ami-xxxxxxxx" # the uploaded Harbor image
+key_name         = "my-key"
+
+# SSH is closed by default; open it only to specific sources
+# ssh_allowed_cidrs = ["203.0.113.10/32"]
+
+# Optional separate volume for Harbor data (/data)
+data_volume      = true
+data_volume_size = 250
+
+# Harbor parameters (all optional; generated at first boot when omitted)
+# harbor_fqdn           = "registry.example.com"
+# harbor_admin_password = "ChangeMe-StrongPassword"
+# tls_cert_file         = "certs/harbor.crt"
+# tls_key_file          = "certs/harbor.key"

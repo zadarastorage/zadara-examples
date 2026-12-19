@@ -1,0 +1,16 @@
+[Unit]
+Description=Harbor (docker compose)
+Requires=docker.service harbor-firstboot.service
+After=docker.service network-online.target harbor-firstboot.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/harbor
+ExecStart=/opt/harbor-bootstrap/harbor-start.sh
+ExecStop=/usr/bin/docker compose stop
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

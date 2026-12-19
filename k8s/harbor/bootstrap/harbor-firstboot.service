@@ -1,0 +1,15 @@
+[Unit]
+Description=Harbor first-boot configuration
+After=docker.service network-online.target cloud-config.service
+Wants=docker.service network-online.target
+ConditionPathExists=!/etc/harbor/.firstboot-done
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/harbor-bootstrap/firstboot.sh
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=multi-user.target
